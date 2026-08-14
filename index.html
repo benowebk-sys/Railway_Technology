@@ -8,6 +8,10 @@
 	</head>
 
 	<body>
+		<audio id="bgMusic" loop style="display: none;">
+			<source src="calm-music.mp3" type="audio/mpeg" />
+		</audio>
+
 		<header class="site-header" aria-label="Page header">
 			<p class="eyebrow">Walcome Engineer Belal</p>
 			<h1>Railway Technology Engineer</h1>
@@ -67,12 +71,33 @@
 			</div>
 		</div>
 
-		<audio autoplay loop>
-			<source src="calm-music.mp3" type="audio/mpeg" />
-		</audio>
-
 		<footer class="site-footer" aria-label="Footer signature">
 			<p>By Developer <span>Belal Mohamed</span></p>
 		</footer>
+
+		<script>
+			const bgMusic = document.getElementById('bgMusic');
+			let musicStarted = false;
+
+			// تشغيل الموسيقى عند أول نقرة على الصفحة
+			function startMusic() {
+				if (!musicStarted) {
+					bgMusic.play().catch(err => {
+						console.log('Unable to play audio:', err);
+					});
+					musicStarted = true;
+					document.removeEventListener('click', startMusic);
+				}
+			}
+
+			document.addEventListener('click', startMusic);
+
+			// محاولة التشغيل التلقائي عند تحميل الصفحة
+			window.addEventListener('load', () => {
+				bgMusic.play().catch(() => {
+					console.log('Autoplay prevented. Music will play on first interaction.');
+				});
+			});
+		</script>
 	</body>
 </html>
