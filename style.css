@@ -1,0 +1,150 @@
+/* ====== Relevant CSS ====== */
+.scene, .a3d {
+  display: grid;
+}
+
+.scene {
+  /* prevent scrollbars */
+  overflow: hidden;
+  /* for 3D look; smaller = more extreme effect */
+  perspective: 35em;
+  mask: linear-gradient(90deg, #0000, red 20% 80%, #0000);
+}
+
+.a3d {
+  place-self: center;
+  /* don't flatten 3D transformed children 
+   * of this parent having its own 3D transform */
+  transform-style: preserve-3d;
+  animation: ry 32s linear infinite;
+}
+
+/* simplest y axis rotation */
+@keyframes ry {
+  to {
+    rotate: y 1turn;
+  }
+}
+.card {
+  /* base card width, you may change this */
+  --w: 17.5em;
+  /* compute base angle corresponding to a card */
+  --ba: 1turn/var(--n);
+  /* in the future: sibling-count() */
+  grid-area: 1/1;
+  width: var(--w);
+  aspect-ratio: 7/10;
+  object-fit: cover;
+  border-radius: 1.5em;
+  /* don't want to see back of cards in front of screen plane */
+  backface-visibility: hidden;
+  /* need to use a transform chain here, cannot use separate 
+   * rotate & translate properties because they'd be applied 
+   * in wrong order (translate, then rotate) for what we need */
+  transform: rotatey(calc(var(--i)*var(--ba))) translatez(calc(-1*(.5*var(--w) + .5em)/tan(.5*var(--ba))));
+  transition: filter 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
+}
+
+.card:hover {
+  filter: brightness(1.08) saturate(1.08);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a3d {
+    animation-duration: 128s;
+  }
+
+  .card {
+    transition: none;
+  }
+}
+/* ====== General page prettifying and layout ====== */
+html, body {
+  display: grid;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #000000;
+  color: #f2f4f8;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.site-header {
+  position: relative;
+  text-align: center;
+  padding-top: 2rem;
+  z-index: 2;
+}
+
+.site-header::after {
+  content: "";
+  display: block;
+  width: 9rem;
+  height: 1px;
+  margin: 0.8rem auto 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.38rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.site-header h1 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.6rem, 2.8vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 0%, #dfe7f3 38%, #8aa8c9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px rgba(186, 203, 228, 0.18);
+}
+
+.scene {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding-bottom: 1rem;
+}
+
+.site-footer {
+  width: 100%;
+  text-align: center;
+  padding: 0 1rem 1.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.18rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.site-footer span {
+  background: linear-gradient(135deg, #ffffff 0%, #dfe7f3 40%, #9db7d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: 0.12rem;
+}
